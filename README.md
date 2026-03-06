@@ -15,15 +15,15 @@ O INSS centraliza as atualizações no **Portal IN**, onde os servidores mantêm
 - **Fim dos PDFs Estáticos:** Fazer download de PDFs não é mais recomendado, pois em breve estarão desatualizados. A pesquisa "viva" diretamente na fonte oficial é o único caminho seguro para a fundamentação legal.
 - **Busca Integrada:** O PrevFlow utiliza o browser integrado para realizar buscas automáticas. Ao digitar uma dúvida, o sistema varre tudo sobre o tema: Normas, Portarias, Biblioteca, ILP, Guias e ACPs.
 - **Compilação e Despacho:** O resultado é compilado pela IA, que fornece automaticamente:
-  - **Despacho Compacto:** Pronto para o SIDEPE/SABI (Texto Puro).
+  - **Despacho Compacto:** Pronto para o SIDEPE (Texto Puro).
   - **Fundamentação Detalhada:** Com fontes e artigos na íntegra para um aprofundamento maior e segurança em auditorias.
 
 ## 🧠 Sinergia com NotebookLM (Conhecimento Prático)
 
 Enquanto as normas oficiais estão no Portal IN, o conhecimento do "corre" diário reside no **NotebookLM**.
 
-- **Bizus e E-mails:** O PrevFlow acessa cadernos alimentados com e-mails das SRs, informativos da Intraprev e despachos modelo que ainda não foram consolidados em normas, mas que auxiliam na prática imediata.
-- **Extração Inteligente:** A IA cria perguntas, cruza fontes e extrai resultados prontos para uso a partir de informações que antes ficavam dispersas em caixas de entrada.
+- **Bizus e E-mails:** O PrevFlow acessa via MCP os cadernos alimentados com conteúdos recebidos por e-mails, informativos da Intraprev e modelos de despachos que ainda não foram consolidados em normas, mas que auxiliam na prática imediata. Esta foi a melhor ideia de "segundo cérebro" que utilizei até hoje — superior ao Obsidian, Notion, etc.
+- **Extração Inteligente:** A IA cria perguntas, cruza fontes e extrai resultados prontos para o uso a partir de informações que antes ficavam dispersas em caixas de entrada.
 
 ## 🛡️ Segurança e Privacidade (Privacy-First)
 
