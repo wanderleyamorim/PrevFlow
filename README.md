@@ -1,49 +1,44 @@
-# INSSClaw 🦅 - Assistente Local de IA
+# PrevFlow 🛡️ - Inteligência Integrada e Pesquisa Viva
 
-**INSSClaw** é um framework personalizado de Agente de Inteligência Artificial focado no fluxo de trabalho e rotinas de um servidor do INSS. Inspirado em arquiteturas descentralizadas e seguras (como OpenClaw, ZeroClaw, IronClaw e AgentZero), este projeto traz o poder analítico da IA para o terminal local do servidor, agilizando tarefas repetitivas, pesquisa legislativa e formulação de despachos.
+**PrevFlow** é a evolução do assistente local focado na rotina do servidor do INSS. Diferente de soluções estáticas, o PrevFlow opera sob o conceito de **Pesquisa Viva**, conectando as fontes mais recentes do Portal IN com o conhecimento prático do dia a dia via NotebookLM.
 
 ⚠️ **DISCLAIMER OFICIAL E RESPONSABILIDADE DOS DADOS** ⚠️
 
 > Esta ferramenta **NÃO** é uma aplicação oficial do Governo Federal ou do INSS. É um projeto auxiliar construído para uso pessoal/estudo de produtividade no serviço público.
 >
-> **Atenção Servidor:** Ao lidar com dados sensíveis de cidadãos brasileiros (CPFs, NBs, Nomes, Informações Previdenciárias e Bancárias), o servidor público federal está sob o escopo da Lei Geral de Proteção de Dados (LGPD) e normativos internos de segurança da informação do Governo. **O INSSClaw não exime o servidor dessa responsabilidade.** Dados reais de segurados jamais devem ser transmitidos sem o devido mascaramento para servidores externos ou LLMs não-homologados.
+> **Atenção Servidor:** Ao lidar com dados sensíveis de cidadãos brasileiros (CPFs, NBs, Nomes, Informações Previdenciárias e Bancárias), o servidor público federal está sob o escopo da Lei Geral de Proteção de Dados (LGPD) e normativos internos de segurança da informação do Governo. **O PrevFlow não exime o servidor dessa responsabilidade.** Dados reais de segurados jamais devem ser transmitidos sem o devido mascaramento para servidores externos ou LLMs não-homologados.
 
-## 🛡️ Foco Central: Segurança e Privacidade (Privacy-First)
+## 🚀 O Conceito de Pesquisa Viva
 
-A arquitetura do INSSClaw foi desenhada sob a premissa de **Zero Trust** com provedores externos de IA. Nossos principais mecanismos de segurança são:
+O INSS centraliza as atualizações no **Portal IN**, onde os servidores mantêm as normas sempre atualizadas.
 
-### 1. Motor Nativo (Agente Antigravity)
+- **Fim dos PDFs Estáticos:** Fazer download de PDFs não é mais recomendado, pois em breve estarão desatualizados. A pesquisa "viva" diretamente na fonte oficial é o único caminho seguro para a fundamentação legal.
+- **Busca Integrada:** O PrevFlow utiliza o browser integrado para realizar buscas automáticas. Ao digitar uma dúvida, o sistema varre tudo sobre o tema: Normas, Portarias, Biblioteca, ILP, Guias e ACPs.
+- **Compilação e Despacho:** O resultado é compilado pela IA, que fornece automaticamente:
+  - **Despacho Compacto:** Pronto para o SIDEPE/SABI (Texto Puro).
+  - **Fundamentação Detalhada:** Com fontes e artigos na íntegra para um aprofundamento maior e segurança em auditorias.
 
-Diferente de frameworks como ZeroClaw ou OpenClaw (que são programados inteiramente do zero em Rust ou TypeScript), o INSSClaw usa a arquitetura do **Antigravity** como seu "Gateway" principal. O agente Antigravity já reside na máquina local, dominando operações essenciais como navegação web e visão computacional, isentando o projeto da necessidade de um aplicativo compilado complexo e pesado.
+## 🧠 Sinergia com NotebookLM (Conhecimento Prático)
 
-- **Comportamento (Markdown):** A inteligência de negócios (ex: geração de Despachos, Automação do Salweb) é ditada através de arquivos passivos _Markdown_(`.md`). O agente lê as cartilhas em português e automaticamente herda as "Skills" sem necessitar compilar código-fonte duro.
-- **Força Bruta (Python):** Ferramentas matemáticas, banco de dados vetoriais (ChromaDB) e ofuscação de strings (PII) foram escritas puramente na linguagem de dados **Python**, permitindo processamento assíncrono super-rápido isolado das rotinas comportamentais.
+Enquanto as normas oficiais estão no Portal IN, o conhecimento do "corre" diário reside no **NotebookLM**.
 
-### 2. Modelo de IA Local (Ollama)
+- **Bizus e E-mails:** O PrevFlow acessa cadernos alimentados com e-mails das SRs, informativos da Intraprev e despachos modelo que ainda não foram consolidados em normas, mas que auxiliam na prática imediata.
+- **Extração Inteligente:** A IA cria perguntas, cruza fontes e extrai resultados prontos para uso a partir de informações que antes ficavam dispersas em caixas de entrada.
 
-O ambiente ideal e arquitetura primordial deste projeto preveem o uso de modelos hospedados **100% localmente via [Ollama](https://ollama.com/)**. Isso assegura que nenhum trecho de texto saia do computador institucional, eliminando qualquer chance de vazamento de dados de Segurados para a nuvem.
+## 🛡️ Segurança e Privacidade (Privacy-First)
 
-### 2. PII Masker (O Escudo de Anonimização)
+A essência de segurança do projeto permanece inalterada, seguindo o modelo **Zero Trust**:
 
-Para cenários onde modelos locais pesados (ex: Llama-3 70b) não podem rodar devido a hardware limitado, e o uso de APIs robustas (ex: Anthropic Claude, OpenAI) se faz extraordinariamente necessário, o INSSClaw conta com um **Motor de Anonimização Obrigatório (`pii_masker.py`)**.
-Antes de o texto sair da máquina, CPF's, Números de Benefício (NB) e Nomes Completos são varridos por Expressões Regulares (Regex) e substituídos por "Tokens" (`[CPF_X]`, `[NOME_Y]`).
-A IA em nuvem processa os tokens falsos, e somente ao encerramento a inteligência local reconstitui os dados no documento final. **Nenhum dado real cruza a rede.**
+1. **Motor Nativo (Antigravity):** Operações web e processamento local sem necessidade de apps de terceiros pesados.
+2. **Anonimização (PII Masker):** Antes de qualquer processamento por modelos de nuvem, CPFs, NBs e Nomes são mascarados localmente por Regex. A IA nunca vê dados reais.
+3. **Foco Local:** Preferência por processamento local sempre que o hardware permitir (via Ollama).
 
-## ⚙️ Funcionalidades Internas
+## 📁 Estrutura do Projeto
 
-- **Memória Infinita de Legislação (RAG Local):** Um hub com banco de dados vetorial (ChromaDB) acoplado, permitindo que milhares de PDFs (INs, Portarias, Leis) fiquem guardados localmente. O Agente é capaz de ler milhares de páginas em segundos para localizar a fundamentação legal correta e entregar um resumo referenciado.
-- **Automação Nível-Navegador:** Abandono da antiga dependência de extensões de Firefox. O agente opera automação de cliques (Browser Subagent / Playwright) simulando o servidor e preenchendo as planilhas complexas nos sistemas externos ao INSS (Busca CRM, Salweb, etc), sem interação de terceiros.
-- **Despachos Limpos (Texto Puro):** Fim dos enfeites de "Markdown", títulos e listas gerados por IAs que quebram formatações. O Output System do INSSClaw gera blocos de texto puro, projetados exclusivamente para o Ctrl+C e Ctrl+V direto no SIDEP.
-
-## 📁 Estrutura de Diretórios e Ocultamento
-
-Os dados privados **NÃO fazem parte deste repositório**. Nosso `.gitignore` restringe severamente os arquivos que são versionados.
-
-- `scripts/` -> Automações, Motor PII e Motor Chroma (Código Aberto)
-- `.agents/workflows/` -> Skills padronizadas do Agente de Despacho (Código Aberto)
-- `pdfs/` -> **[IGNORADO PELO GIT]** Repositório local secreto de PDFs (Leis Privadas, Documentos INSS)
-- `chroma_db/` -> **[IGNORADO PELO GIT]** Banco de dados vetorial de uso isolado da máquina.
+- `.agents/skills/` -> Inteligência de negócio e conexão com NotebookLM/Portal IN.
+- `.agents/rules/` -> Diretrizes comportamentais e memória de segurança.
+- `scripts/` -> Motores de anonimização e automação.
 
 ---
 
-_Inspirado nas melhores práticas globais de construção de Agentes IA (Store Concepts: OpenClaw, NanoClaw e IronClaw Sandbox). Feito de servidor para servidor, focado em segurança e privacidade._
+_Inspirado nas melhores práticas globais de construção de Agentes IA. Feito de servidor para servidor, focado em agilidade normativa e segurança extrema._
